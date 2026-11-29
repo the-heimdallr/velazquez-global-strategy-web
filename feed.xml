@@ -5,6 +5,37 @@
     <link>https://velazquez-global-strategy-web.velaz.workers.dev/</link>
     <description>Inteligencia estratégica independiente para quienes toman decisiones.</description>
     <language>es</language>
-
+    <item>
+      <title>Escenarios combinados: cuando el riesgo externo llega al flujo de caja</title>
+      <link>https://velazquez-global-strategy-web.velaz.workers.dev/blog/2026-11-25-escenarios-combinados/</link>
+      <guid>https://velazquez-global-strategy-web.velaz.workers.dev/blog/2026-11-25-escenarios-combinados/</guid>
+      <pubDate>Wed, 25 Nov 2026 12:00:00 +0000</pubDate>
+      <category>Análisis Financiero</category>
+      <description>Las tensiones geopolíticas y operativas rara vez llegan de a una. Evaluarlas juntas muestra dónde se concentra la vulnerabilidad financiera.</description>
+    </item>
+    <item>
+      <title>Tres preguntas antes del próximo incidente</title>
+      <link>https://velazquez-global-strategy-web.velaz.workers.dev/blog/2026-11-24-tres-preguntas-antes-del-proximo-incidente/</link>
+      <guid>https://velazquez-global-strategy-web.velaz.workers.dev/blog/2026-11-24-tres-preguntas-antes-del-proximo-incidente/</guid>
+      <pubDate>Tue, 24 Nov 2026 12:00:00 +0000</pubDate>
+      <category>Ciberdefensa</category>
+      <description>La capacidad de respuesta se define antes de la crisis. Tres preguntas para medir si su organización está preparada.</description>
+    </item>
+    <item>
+      <title>Exposición indirecta: el riesgo geopolítico que no aparece en el balance</title>
+      <link>https://velazquez-global-strategy-web.velaz.workers.dev/blog/2026-11-23-exposicion-indirecta/</link>
+      <guid>https://velazquez-global-strategy-web.velaz.workers.dev/blog/2026-11-23-exposicion-indirecta/</guid>
+      <pubDate>Mon, 23 Nov 2026 12:00:00 +0000</pubDate>
+      <category>Geopolítica Global</category>
+      <description>Muchas organizaciones no operan en zonas de conflicto, pero dependen de proveedores, rutas y tecnologías que sí lo hacen.</description>
+    </item>
+    <item>
+      <title>Señales diarias para decidir</title>
+      <link>https://velazquez-global-strategy-web.velaz.workers.dev/blog/2026-11-22-senales-diarias-para-decidir/</link>
+      <guid>https://velazquez-global-strategy-web.velaz.workers.dev/blog/2026-11-22-senales-diarias-para-decidir/</guid>
+      <pubDate>Sun, 22 Nov 2026 12:00:00 +0000</pubDate>
+      <category>Análisis general</category>
+      <description>Qué va a encontrar en este espacio, con qué frecuencia y cómo leerlo para que sirva a la hora de decidir.</description>
+    </item>
   </channel>
 </rss>
