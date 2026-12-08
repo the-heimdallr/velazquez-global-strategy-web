@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Cada año se publican miles de vulnerabilidades y ninguna organización puede corregirlas todas. Un filtro público y gratuito separa las que ya se usan en ataques reales." />
+    <meta name="theme-color" content="#080b0f" />
+    <title>Qué parchear primero: lo que ya se está explotando — Velazquez Global Strategy</title>
+    <link rel="icon" type="image/svg+xml" href="https://velazquez-global-strategy-web.velaz.workers.dev/marca/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="64x64" href="https://velazquez-global-strategy-web.velaz.workers.dev/marca/favicon-64.png" />
+    <link rel="canonical" href="https://velazquez-global-strategy-web.velaz.workers.dev/blog/2026-12-08-que-parchear-primero/" />
+    <link rel="alternate" type="application/rss+xml" title="Velazquez Global Strategy" href="https://velazquez-global-strategy-web.velaz.workers.dev/feed.xml" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Velazquez Global Strategy" />
+    <meta property="og:locale" content="es_AR" />
+    <meta property="og:title" content="Qué parchear primero: lo que ya se está explotando — Velazquez Global Strategy" />
+    <meta property="og:description" content="Cada año se publican miles de vulnerabilidades y ninguna organización puede corregirlas todas. Un filtro público y gratuito separa las que ya se usan en ataques reales." />
+    <meta property="og:url" content="https://velazquez-global-strategy-web.velaz.workers.dev/blog/2026-12-08-que-parchear-primero/" />
+    <meta property="og:image" content="https://velazquez-global-strategy-web.velaz.workers.dev/imagenes/compartir.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script src="https://cdn.tailwindcss.com?plugins=typography"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: { ink: "#080b0f", panel: "#0d1218", line: "#202a33", muted: "#87939e", signal: "#b8e986" },
+            fontFamily: {
+              sans: ["DM Sans", "ui-sans-serif", "system-ui", "sans-serif"],
+              mono: ["IBM Plex Mono", "ui-monospace", "monospace"],
+            },
+          },
+        },
+      };
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <style>
+      body { background-image: radial-gradient(ellipse at 50% -25%, rgba(184, 233, 134, 0.075), transparent 48%); }
+      ::selection { color: #080b0f; background: #b8e986; }
+    </style>
+  </head>
+  <body class="min-h-screen bg-ink font-sans text-slate-100 antialiased">
+    <header class="border-b border-line/80 bg-ink/90">
+      <nav aria-label="Navegación principal" class="mx-auto flex h-[72px] max-w-4xl items-center justify-between px-5 sm:px-8">
+        <a href="../../" class="group flex items-center gap-3" aria-label="Velazquez Global Strategy, inicio">
+          <span class="grid h-9 w-9 place-items-center border border-signal/40 font-mono text-sm font-semibold text-signal transition-colors group-hover:bg-signal group-hover:text-ink" aria-hidden="true">V.</span>
+          <span class="leading-tight">
+            <span class="block text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-100">Velazquez</span>
+            <span class="mt-1 block font-mono text-[9px] uppercase tracking-[0.18em] text-muted">Global Strategy</span>
+          </span>
+        </a>
+        <div class="flex items-center gap-5">
+          <a class="font-mono text-[10px] uppercase tracking-wider text-muted transition hover:text-signal" href="../../blog/">Publicaciones</a>
+          <a class="font-mono text-[10px] uppercase tracking-wider text-signal transition hover:text-white" href="../../mercados/">Mercados</a>
+          <a class="font-mono text-[10px] uppercase tracking-wider text-muted transition hover:text-signal" href="../../indicadores/">Indicadores</a>
+          <a class="font-mono text-[10px] uppercase tracking-wider text-muted transition hover:text-signal" href="../../#briefings">Boletín</a>
+        </div>
+      </nav>
+    </header>
+    <main class="mx-auto max-w-4xl px-5 py-14 sm:py-20 sm:px-8">
+      <article>
+        <a class="font-mono text-[10px] uppercase tracking-wider text-muted hover:text-signal" href="../">← Publicaciones</a>
+        <p class="mt-8 flex flex-wrap items-center gap-3 font-mono text-[10px] uppercase tracking-wider text-signal">
+          <time datetime="2026-12-08">08 dic 2026</time>
+          <span class="text-line">/</span>
+          <a class="hover:underline" href="../ciberdefensa/">Ciberdefensa</a>
+        </p>
+        <h1 class="mt-4 text-3xl font-medium leading-tight tracking-tight text-white sm:text-5xl">Qué parchear primero: lo que ya se está explotando</h1>
+        <div class="prose prose-invert mt-10 max-w-none prose-a:text-signal prose-headings:font-medium prose-p:text-slate-300">
+<p>Ningún equipo de seguridad puede corregir todas las vulnerabilidades que se publican. La pregunta útil no es "¿cuáles existen?", sino "¿cuáles se están usando contra organizaciones como la nuestra?". Para responderla hay un filtro público, gratuito y mantenido por una agencia oficial.</p>
+<h2>Qué es el catálogo KEV</h2>
+<p>La agencia de ciberseguridad de Estados Unidos (CISA) mantiene el catálogo de vulnerabilidades explotadas conocidas, conocido como KEV. Solo entra una falla cuando hay evidencia de que ya se usa en ataques reales. No mide qué tan grave es en el papel: mide si alguien ya la está aprovechando. Las agencias federales estadounidenses tienen la obligación de corregir lo que figura ahí en los plazos que fija CISA, y el resto de las organizaciones puede usarlo como lista de prioridades.</p>
+<h2>Qué muestran los datos hoy</h2>
+<p>Con el catálogo al 5 de diciembre de 2026:</p>
+<ul>
+<li>Contiene <strong>1.814</strong> vulnerabilidades en total.</li>
+<li>En el último año se sumaron <strong>347</strong>, de <strong>135</strong> fabricantes distintos.</li>
+<li>En los últimos 30 días hubo <strong>46</strong> altas.</li>
+<li>En las últimas 26 semanas, la mediana fue de <strong>7 altas por semana</strong>, con un máximo de <strong>18</strong> en una sola semana.</li>
+<li>En el último año, los fabricantes con más altas fueron Microsoft (43), Cisco (23), Google (11) y Apple (11).</li>
+</ul>
+<p>La conclusión práctica es que el ritmo no es parejo: hay semanas tranquilas y semanas con más del doble de lo habitual. Un proceso de parcheo pensado para "un lote por mes" llega tarde justamente en las semanas que más importan.</p>
+<h2>Tres acciones concretas</h2>
+<ol>
+<li><strong>Cruce su inventario con el catálogo.</strong> Si no sabe qué fabricantes y productos tiene, no puede saber cuáles de las altas semanales le tocan. El inventario es la condición previa a todo lo demás.</li>
+<li><strong>Empiece por lo que está expuesto a internet.</strong> Una falla explotada en un equipo accesible desde afuera pasa por delante de cualquier otra, sin importar su puntaje técnico.</li>
+<li><strong>Mida el tiempo entre el alta en el catálogo y la corrección.</strong> Es un número simple, que se puede reportar a la dirección y que muestra si el proceso mejora o empeora.</li>
+</ol>
+<h2>Límites a tener en cuenta</h2>
+<p>El catálogo refleja lo que se conoce y se confirma: una falla puede explotarse antes de figurar, y que algo no esté en la lista no significa que sea seguro. Tampoco está pensado para todos los sectores por igual. Es un punto de partida para priorizar, no una garantía.</p>
+<p>Los gráficos con el ritmo semanal y los fabricantes con más altas se actualizan a diario en la sección de <a href="../../indicadores/">indicadores</a> del sitio.</p>
+<p><em>Fuente: catálogo KEV de CISA, consultado el 5 de diciembre de 2026.</em></p>
+        </div>
+        <div class="mt-14 border-t border-line pt-8">
+          <a class="inline-flex items-center gap-3 bg-signal px-5 py-3 text-xs font-semibold uppercase tracking-wider text-ink transition hover:bg-[#caf5a0]" href="../../#briefings">
+            Recibir el boletín <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </article>
+      <section class="mt-16 border-t border-line pt-10" aria-labelledby="seguir">
+        <h2 id="seguir" class="font-mono text-[10px] uppercase tracking-[0.2em] text-signal">Seguir leyendo</h2>
+        <div class="mt-6 grid gap-3">
+        <article class="border border-line bg-panel p-6 transition hover:border-signal/40 sm:p-7">
+          <p class="flex flex-wrap items-center gap-3 font-mono text-[10px] uppercase tracking-wider text-muted">
+            <span class="h-1.5 w-1.5 rounded-full bg-signal"></span>
+            <time datetime="2026-11-24">24 nov 2026</time>
+            <span class="text-line">/</span>
+            Ciberdefensa
+          </p>
+          <h2 class="mt-4 text-xl font-medium leading-snug text-white">
+            <a class="hover:text-signal" href="../2026-11-24-tres-preguntas-antes-del-proximo-incidente/">Tres preguntas antes del próximo incidente</a>
+          </h2>
+          <p class="mt-3 text-sm leading-6 text-muted">La capacidad de respuesta se define antes de la crisis. Tres preguntas para medir si su organización está preparada.</p>
+        </article>
+        <article class="border border-line bg-panel p-6 transition hover:border-signal/40 sm:p-7">
+          <p class="flex flex-wrap items-center gap-3 font-mono text-[10px] uppercase tracking-wider text-muted">
+            <span class="h-1.5 w-1.5 rounded-full bg-signal"></span>
+            <time datetime="2026-11-25">25 nov 2026</time>
+            <span class="text-line">/</span>
+            Análisis Financiero
+          </p>
+          <h2 class="mt-4 text-xl font-medium leading-snug text-white">
+            <a class="hover:text-signal" href="../2026-11-25-escenarios-combinados/">Escenarios combinados: cuando el riesgo externo llega al flujo de caja</a>
+          </h2>
+          <p class="mt-3 text-sm leading-6 text-muted">Las tensiones geopolíticas y operativas rara vez llegan de a una. Evaluarlas juntas muestra dónde se concentra la vulnerabilidad financiera.</p>
+        </article>
+        <article class="border border-line bg-panel p-6 transition hover:border-signal/40 sm:p-7">
+          <p class="flex flex-wrap items-center gap-3 font-mono text-[10px] uppercase tracking-wider text-muted">
+            <span class="h-1.5 w-1.5 rounded-full bg-signal"></span>
+            <time datetime="2026-11-23">23 nov 2026</time>
+            <span class="text-line">/</span>
+            Geopolítica Global
+          </p>
+          <h2 class="mt-4 text-xl font-medium leading-snug text-white">
+            <a class="hover:text-signal" href="../2026-11-23-exposicion-indirecta/">Exposición indirecta: el riesgo geopolítico que no aparece en el balance</a>
+          </h2>
+          <p class="mt-3 text-sm leading-6 text-muted">Muchas organizaciones no operan en zonas de conflicto, pero dependen de proveedores, rutas y tecnologías que sí lo hacen.</p>
+        </article>
+        </div>
+      </section>
+    </main>
+    <footer class="border-t border-line">
+      <div class="mx-auto flex max-w-4xl flex-col gap-4 px-5 py-7 sm:flex-row sm:items-center sm:justify-between sm:px-8">
+        <p class="font-mono text-[9px] uppercase tracking-[0.16em] text-muted">© 2026 Velazquez Global Strategy</p>
+        <a class="font-mono text-[9px] uppercase tracking-[0.16em] text-slate-500 hover:text-signal" href="../../feed.xml">RSS</a>
+      </div>
+    </footer>
+  </body>
+</html>
