@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Probamos un modelo estadístico contra los datos del Banco Central y no le ganó a repetir el último dato. Qué hicimos con ese resultado y qué preguntarle a cualquier proyección." />
+    <meta name="theme-color" content="#080b0f" />
+    <title>Por qué publicamos un rango y no una predicción — Velazquez Global Strategy</title>
+    <link rel="icon" type="image/svg+xml" href="https://velazquez-global-strategy-web.velaz.workers.dev/marca/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="64x64" href="https://velazquez-global-strategy-web.velaz.workers.dev/marca/favicon-64.png" />
+    <link rel="canonical" href="https://velazquez-global-strategy-web.velaz.workers.dev/blog/2026-12-10-por-que-un-rango-y-no-una-prediccion/" />
+    <link rel="alternate" type="application/rss+xml" title="Velazquez Global Strategy" href="https://velazquez-global-strategy-web.velaz.workers.dev/feed.xml" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Velazquez Global Strategy" />
+    <meta property="og:locale" content="es_AR" />
+    <meta property="og:title" content="Por qué publicamos un rango y no una predicción — Velazquez Global Strategy" />
+    <meta property="og:description" content="Probamos un modelo estadístico contra los datos del Banco Central y no le ganó a repetir el último dato. Qué hicimos con ese resultado y qué preguntarle a cualquier proyección." />
+    <meta property="og:url" content="https://velazquez-global-strategy-web.velaz.workers.dev/blog/2026-12-10-por-que-un-rango-y-no-una-prediccion/" />
+    <meta property="og:image" content="https://velazquez-global-strategy-web.velaz.workers.dev/imagenes/compartir.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script src="https://cdn.tailwindcss.com?plugins=typography"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: { ink: "#080b0f", panel: "#0d1218", line: "#202a33", muted: "#87939e", signal: "#b8e986" },
+            fontFamily: {
+              sans: ["DM Sans", "ui-sans-serif", "system-ui", "sans-serif"],
+              mono: ["IBM Plex Mono", "ui-monospace", "monospace"],
+            },
+          },
+        },
+      };
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <style>
+      body { background-image: radial-gradient(ellipse at 50% -25%, rgba(184, 233, 134, 0.075), transparent 48%); }
+      ::selection { color: #080b0f; background: #b8e986; }
+    </style>
+  </head>
+  <body class="min-h-screen bg-ink font-sans text-slate-100 antialiased">
+    <header class="border-b border-line/80 bg-ink/90">
+      <nav aria-label="Navegación principal" class="mx-auto flex h-[72px] max-w-4xl items-center justify-between px-5 sm:px-8">
+        <a href="../../" class="group flex items-center gap-3" aria-label="Velazquez Global Strategy, inicio">
+          <span class="grid h-9 w-9 place-items-center border border-signal/40 font-mono text-sm font-semibold text-signal transition-colors group-hover:bg-signal group-hover:text-ink" aria-hidden="true">V.</span>
+          <span class="leading-tight">
+            <span class="block text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-100">Velazquez</span>
+            <span class="mt-1 block font-mono text-[9px] uppercase tracking-[0.18em] text-muted">Global Strategy</span>
+          </span>
+        </a>
+        <div class="flex items-center gap-5">
+          <a class="font-mono text-[10px] uppercase tracking-wider text-muted transition hover:text-signal" href="../../blog/">Publicaciones</a>
+          <a class="font-mono text-[10px] uppercase tracking-wider text-signal transition hover:text-white" href="../../mercados/">Mercados</a>
+          <a class="font-mono text-[10px] uppercase tracking-wider text-muted transition hover:text-signal" href="../../indicadores/">Indicadores</a>
+          <a class="font-mono text-[10px] uppercase tracking-wider text-muted transition hover:text-signal" href="../../#briefings">Boletín</a>
+        </div>
+      </nav>
+    </header>
+    <main class="mx-auto max-w-4xl px-5 py-14 sm:py-20 sm:px-8">
+      <article>
+        <a class="font-mono text-[10px] uppercase tracking-wider text-muted hover:text-signal" href="../">← Publicaciones</a>
+        <p class="mt-8 flex flex-wrap items-center gap-3 font-mono text-[10px] uppercase tracking-wider text-signal">
+          <time datetime="2026-12-10">10 dic 2026</time>
+          <span class="text-line">/</span>
+          <a class="hover:underline" href="../finanzas/">Análisis Financiero</a>
+        </p>
+        <h1 class="mt-4 text-3xl font-medium leading-tight tracking-tight text-white sm:text-5xl">Por qué publicamos un rango y no una predicción</h1>
+        <div class="prose prose-invert mt-10 max-w-none prose-a:text-signal prose-headings:font-medium prose-p:text-slate-300">
+<p>Toda proyección económica parece más seria de lo que es. Un gráfico con una línea que sube o baja transmite certeza, aunque quien lo hizo nunca haya comprobado si acierta. Antes de sumar proyecciones a este sitio hicimos esa comprobación, y el resultado nos llevó a no publicarlas.</p>
+<h2>La prueba</h2>
+<p>Tomamos dos series públicas del Banco Central: las reservas internacionales y la inflación mensual. Ajustamos un modelo estadístico clásico (suavizado exponencial) y lo evaluamos <strong>en el pasado</strong>: "olvidamos" los últimos meses, le pedimos que los proyectara y comparamos con lo que realmente ocurrió. Repetimos varias veces, en distintos momentos.</p>
+<p>Lo comparamos contra la referencia más simple posible: <strong>repetir el último dato</strong>. Si un modelo complejo no le gana a esa referencia, no aporta nada.</p>
+<table>
+<thead>
+<tr>
+<th>Serie</th>
+<th>Error del modelo</th>
+<th>Error de repetir el último dato</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Reservas, a 4 semanas hábiles</td>
+<td>USD 1,10 mil millones</td>
+<td>USD 1,11 mil millones</td>
+</tr>
+<tr>
+<td>Inflación mensual, a 3 meses</td>
+<td>0,70 puntos</td>
+<td>0,48 puntos</td>
+</tr>
+</tbody>
+</table>
+<p>En las reservas, el modelo mejora apenas un 1,4 %. En la inflación, es peor: se equivoca casi un 46 % más que repetir el dato de hoy.</p>
+<p>La regla que adoptamos: la línea de un modelo solo se publica si reduce el error al menos un 10 % frente a esa referencia, un margen que evita dar por buena una mejora marginal. Hoy no lo logra en ninguna de las dos series.</p>
+<h2>Qué publicamos en su lugar</h2>
+<p>Un <strong>rango</strong>, que no es una predicción: dónde terminó el dato, a ese mismo plazo, en 8 de cada 10 casos del historial. Por ejemplo, la inflación mensual está hoy en 2,2 % y, a tres meses, el historial reciente la llevó a un rango de entre 1,3 % y 2,8 %. Es una descripción de cuánto suele moverse el dato, no una apuesta sobre hacia dónde va.</p>
+<p>Es un rango pobre en un sentido: la inflación mensual tiene solo unas dos decenas de observaciones comparables, así que conviene leerlo como orientativo.</p>
+<h2>Por qué no proyectamos otras cosas</h2>
+<p>El riesgo país es un buen ejemplo. El 10 de julio de 2026 estaba en 402 puntos básicos; el 24 de noviembre llegó a 1.094, y el 4 de diciembre cerró en 923. Un movimiento así es el tipo de cambio de régimen que los modelos simples no anticipan. Algo parecido pasa con el dólar y con la cripto, y por eso no los proyectamos.</p>
+<h2>Tres preguntas para cualquier proyección</h2>
+<p>Si recibe un informe con una proyección, sea nuestro o de otro, vale la pena preguntar:</p>
+<ol>
+<li><strong>¿Contra qué se la comparó?</strong> Una proyección que no se midió frente a "repetir el dato de hoy" no demostró nada.</li>
+<li><strong>¿Cuántas veces se probó y en qué períodos?</strong> Un acierto aislado no cuenta.</li>
+<li><strong>¿Qué pasa cuando se equivoca?</strong> Un buen análisis dice cuánto y cuándo suele fallar.</li>
+</ol>
+<p>Los gráficos con los rangos y los resultados de la prueba están en la sección de <a href="../../indicadores/">indicadores</a>, con las precauciones para leerlos. No son predicciones ni recomendaciones de inversión. Si algún día el modelo supera el umbral, su línea aparecerá sola, con la misma prueba al lado.</p>
+<p><em>Fuentes: Banco Central de la República Argentina (reservas e inflación) y ArgentinaDatos (riesgo país). Datos al 5 de diciembre de 2026.</em></p>
+        </div>
+        <div class="mt-14 border-t border-line pt-8">
+          <a class="inline-flex items-center gap-3 bg-signal px-5 py-3 text-xs font-semibold uppercase tracking-wider text-ink transition hover:bg-[#caf5a0]" href="../../#briefings">
+            Recibir el boletín <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </article>
+      <section class="mt-16 border-t border-line pt-10" aria-labelledby="seguir">
+        <h2 id="seguir" class="font-mono text-[10px] uppercase tracking-[0.2em] text-signal">Seguir leyendo</h2>
+        <div class="mt-6 grid gap-3">
+        <article class="border border-line bg-panel p-6 transition hover:border-signal/40 sm:p-7">
+          <p class="flex flex-wrap items-center gap-3 font-mono text-[10px] uppercase tracking-wider text-muted">
+            <span class="h-1.5 w-1.5 rounded-full bg-signal"></span>
+            <time datetime="2026-11-25">25 nov 2026</time>
+            <span class="text-line">/</span>
+            Análisis Financiero
+          </p>
+          <h2 class="mt-4 text-xl font-medium leading-snug text-white">
+            <a class="hover:text-signal" href="../2026-11-25-escenarios-combinados/">Escenarios combinados: cuando el riesgo externo llega al flujo de caja</a>
+          </h2>
+          <p class="mt-3 text-sm leading-6 text-muted">Las tensiones geopolíticas y operativas rara vez llegan de a una. Evaluarlas juntas muestra dónde se concentra la vulnerabilidad financiera.</p>
+        </article>
+        <article class="border border-line bg-panel p-6 transition hover:border-signal/40 sm:p-7">
+          <p class="flex flex-wrap items-center gap-3 font-mono text-[10px] uppercase tracking-wider text-muted">
+            <span class="h-1.5 w-1.5 rounded-full bg-signal"></span>
+            <time datetime="2026-12-08">08 dic 2026</time>
+            <span class="text-line">/</span>
+            Ciberdefensa
+          </p>
+          <h2 class="mt-4 text-xl font-medium leading-snug text-white">
+            <a class="hover:text-signal" href="../2026-12-08-que-parchear-primero/">Qué parchear primero: lo que ya se está explotando</a>
+          </h2>
+          <p class="mt-3 text-sm leading-6 text-muted">Cada año se publican miles de vulnerabilidades y ninguna organización puede corregirlas todas. Un filtro público y gratuito separa las que ya se usan en ataques reales.</p>
+        </article>
+        <article class="border border-line bg-panel p-6 transition hover:border-signal/40 sm:p-7">
+          <p class="flex flex-wrap items-center gap-3 font-mono text-[10px] uppercase tracking-wider text-muted">
+            <span class="h-1.5 w-1.5 rounded-full bg-signal"></span>
+            <time datetime="2026-11-24">24 nov 2026</time>
+            <span class="text-line">/</span>
+            Ciberdefensa
+          </p>
+          <h2 class="mt-4 text-xl font-medium leading-snug text-white">
+            <a class="hover:text-signal" href="../2026-11-24-tres-preguntas-antes-del-proximo-incidente/">Tres preguntas antes del próximo incidente</a>
+          </h2>
+          <p class="mt-3 text-sm leading-6 text-muted">La capacidad de respuesta se define antes de la crisis. Tres preguntas para medir si su organización está preparada.</p>
+        </article>
+        </div>
+      </section>
+    </main>
+    <footer class="border-t border-line">
+      <div class="mx-auto flex max-w-4xl flex-col gap-4 px-5 py-7 sm:flex-row sm:items-center sm:justify-between sm:px-8">
+        <p class="font-mono text-[9px] uppercase tracking-[0.16em] text-muted">© 2026 Velazquez Global Strategy</p>
+        <a class="font-mono text-[9px] uppercase tracking-[0.16em] text-slate-500 hover:text-signal" href="../../feed.xml">RSS</a>
+      </div>
+    </footer>
+  </body>
+</html>
